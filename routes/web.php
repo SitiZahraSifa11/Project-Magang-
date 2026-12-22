@@ -1,91 +1,256 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WilayahController;
 use App\Http\Controllers\PaketInternetController;
 use App\Http\Controllers\PelangganController;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PiutangController;
+use App\Http\Controllers\PendapatanController;
+use App\Http\Controllers\UserController;
+
 
 Route::get('/', function () {
-    if (Auth::check()) {
-        return redirect()->route('dashboard');
-    }
-
-    return redirect()->route('login');
+    return Auth::check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
 });
 
-Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth'])
-    ->name('dashboard');
+Route::middleware(['auth'])->group(function () {
 
-Route::middleware('auth')->group(function () {
+    /*
+    |--------------------------------------------------------------------------
+    | Dashboard
+    |--------------------------------------------------------------------------
+    */
 
-    // Profile
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard')
+        ->middleware('role:Administrator,Finance,HRD,Direktur');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Profile
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Master Paket
-    Route::resource('paket', PaketInternetController::class);
+    /*
+    |--------------------------------------------------------------------------
+    | MASTER
+    |--------------------------------------------------------------------------
+    */
 
-    // Master Wilayah
-    Route::resource('wilayah', WilayahController::class);
+    Route::middleware('role:Administrator')->group(function () {
 
-// ==========================
-// MASTER PELANGGAN
-// ==========================
+        Route::resource('wilayah', WilayahController::class);
 
-// CRUD
-Route::post('/pelanggan/store', [PelangganController::class, 'store'])
-    ->name('pelanggan.store');
+        Route::resource('paket', PaketInternetController::class);
 
-Route::get('/pelanggan/edit/{id}', [PelangganController::class, 'edit'])
-    ->name('pelanggan.edit');
+    });
 
-Route::put('/pelanggan/update/{id}', [PelangganController::class, 'update'])
-    ->name('pelanggan.update');
+      /*
+    |--------------------------------------------------------------------------
+    | PELANGGAN CRUD
+    |--------------------------------------------------------------------------
+    */
 
-Route::delete('/pelanggan/delete/{id}', [PelangganController::class, 'destroy'])
-    ->name('pelanggan.destroy');
+    Route::middleware('role:Administrator,Finance')->group(function () {
 
-// Navigasi
-Route::get('/pelanggan', [PelangganController::class, 'index'])
-    ->name('pelanggan.index');
+        Route::post('/pelanggan/store',[PelangganController::class,'store'])
+            ->name('pelanggan.store');
 
-Route::get('/pelanggan/{tahun}', [PelangganController::class, 'bulan'])
-    ->name('pelanggan.bulan');
+        Route::get('/pelanggan/edit/{id}',[PelangganController::class,'edit'])
+            ->name('pelanggan.edit');
 
-Route::get('/pelanggan/{tahun}/{bulan}', [PelangganController::class, 'wilayah'])
-    ->name('pelanggan.wilayah');
+        Route::put('/pelanggan/update/{id}',[PelangganController::class,'update'])
+            ->name('pelanggan.update');
 
-Route::get('/pelanggan/{tahun}/{bulan}/{wilayah}', [PelangganController::class, 'daftar'])
-    ->name('pelanggan.daftar');
+        Route::delete('/pelanggan/delete/{id}',[PelangganController::class,'destroy'])
+            ->name('pelanggan.destroy');
+        Route::get('/pelanggan/sampah', [PelangganController::class, 'sampah'])
+    ->name('pelanggan.sampah');    
+
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | PELANGGAN
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware('role:Administrator,Finance,HRD,Direktur')->group(function () {
+
+        Route::get('/pelanggan', [PelangganController::class,'index'])
+            ->name('pelanggan.index');
+
+        Route::get('/pelanggan/{tahun}', [PelangganController::class,'bulan'])
+            ->name('pelanggan.bulan');
+
+        Route::get('/pelanggan/{tahun}/{bulan}', [PelangganController::class,'wilayah'])
+            ->name('pelanggan.wilayah');
+
+        Route::get('/pelanggan/{tahun}/{bulan}/{wilayah}', [PelangganController::class,'daftar'])
+            ->name('pelanggan.daftar');
+
+        Route::get(
+            '/pelanggan/export/pdf/{tahun}/{bulan}/{wilayah}',
+            [PelangganController::class,'exportPdf']
+        )->name('pelanggan.export.pdf');
+
+        Route::post('/pelanggan/{id}/restore', [PelangganController::class, 'restore'])
+    ->name('pelanggan.restore');
+
+    Route::get('/pelanggan/sampah', [PelangganController::class, 'sampah'])
+    ->name('pelanggan.sampah');
+
+Route::post('/pelanggan/{id}/restore', [PelangganController::class, 'restore'])
+    ->name('pelanggan.restore');
+
+
+    });
+
+  
+
+    // /*
+    // |--------------------------------------------------------------------------
+    // | PEMBAYARAN
+    // |--------------------------------------------------------------------------
+    // */
+
+    // Route::middleware('role:Administrator,Finance')->group(function () {
+
+    //     Route::get('/pembayaran',[PembayaranController::class,'index'])
+    //         ->name('pembayaran.index');
+
+    //     Route::get('/pembayaran/{tahun}',[PembayaranController::class,'bulan'])
+    //         ->name('pembayaran.bulan');
+
+    //     Route::get('/pembayaran/{tahun}/{bulan}',[PembayaranController::class,'wilayah'])
+    //         ->name('pembayaran.wilayah');
+
+    //     Route::get('/pembayaran/{tahun}/{bulan}/{wilayah}',[PembayaranController::class,'daftar'])
+    //         ->name('pembayaran.daftar');
+
+    //     Route::get('/pembayaran/bayar/{id}',[PembayaranController::class,'bayar'])
+    //         ->name('pembayaran.bayar');
+
+    //     Route::post('/pembayaran/store',[PembayaranController::class,'store'])
+    //         ->name('pembayaran.store');
+
+    // });
+    /*
+|--------------------------------------------------------------------------
+| PEMBAYARAN
+|--------------------------------------------------------------------------
+*/
+
+
+Route::middleware('role:Administrator,Finance')->group(function () {
+
+    // EXPORT PEMBAYARAN
+    Route::get('/pembayaran/export', [PembayaranController::class, 'export'])
+        ->name('pembayaran.export');
+
+    // DETAIL PEMBAYARAN
+    Route::get('/pembayaran/detail/{id}', [PembayaranController::class, 'show'])
+        ->whereNumber('id')
+        ->name('pembayaran.show');
+
+    // FORM BAYAR
+    Route::get('/pembayaran/bayar/{id}', [PembayaranController::class, 'bayar'])
+        ->name('pembayaran.bayar');
+
+    // SIMPAN PEMBAYARAN
+    Route::post('/pembayaran/store', [PembayaranController::class, 'store'])
+        ->name('pembayaran.store');
+
+    // MENU PEMBAYARAN
+    Route::get('/pembayaran', [PembayaranController::class, 'index'])
+        ->name('pembayaran.index');
+
+    Route::get('/pembayaran/{tahun}', [PembayaranController::class, 'bulan'])
+        ->whereNumber('tahun')
+        ->name('pembayaran.bulan');
+
+    Route::get('/pembayaran/{tahun}/{bulan}', [PembayaranController::class, 'wilayah'])
+        ->whereNumber('tahun')
+        ->name('pembayaran.wilayah');
+
+    Route::get('/pembayaran/{tahun}/{bulan}/{wilayah}', [PembayaranController::class, 'daftar'])
+        ->whereNumber('tahun')
+        ->name('pembayaran.daftar');
+
 });
 
-// ==========================
-// PEMBAYARAN
-// ==========================
+    /*
+    |--------------------------------------------------------------------------
+    | PIUTANG
+    |--------------------------------------------------------------------------
+    */
 
-// Halaman bayar HARUS PALING ATAS
-Route::get('/pembayaran/bayar/{id}', [PembayaranController::class,'bayar'])
-    ->name('pembayaran.bayar');
+    Route::middleware('role:Administrator,Finance,Direktur')->group(function () {
 
-Route::post('/pembayaran/store', [PembayaranController::class,'store'])
-    ->name('pembayaran.store');
+        Route::get('/piutang',[PiutangController::class,'index'])
+            ->name('piutang.index');
 
-Route::get('/pembayaran', [PembayaranController::class,'index'])
-    ->name('pembayaran.index');
+        Route::get('/piutang/{tahun}',[PiutangController::class,'bulan'])
+            ->name('piutang.bulan');
 
-Route::get('/pembayaran/{tahun}', [PembayaranController::class,'bulan'])
-    ->name('pembayaran.bulan');
+        Route::get('/piutang/{tahun}/{bulan}',[PiutangController::class,'wilayah'])
+            ->name('piutang.wilayah');
 
-Route::get('/pembayaran/{tahun}/{bulan}', [PembayaranController::class,'wilayah'])
-    ->name('pembayaran.wilayah');
+        Route::get('/piutang/{tahun}/{bulan}/{wilayah}',[PiutangController::class,'daftar'])
+            ->name('piutang.daftar');
 
-Route::get('/pembayaran/{tahun}/{bulan}/{wilayah}', [PembayaranController::class,'daftar'])
-    ->name('pembayaran.daftar');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | PENDAPATAN
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware('role:Administrator,Finance,Direktur')->group(function () {
+
+        Route::get('/pendapatan',[PendapatanController::class,'index'])
+            ->name('pendapatan.index');
+
+        Route::get('/pendapatan/{tahun}',[PendapatanController::class,'bulan'])
+            ->name('pendapatan.bulan');
+
+        Route::get('/pendapatan/{tahun}/{bulan}',[PendapatanController::class,'wilayah'])
+            ->name('pendapatan.wilayah');
+
+        Route::get('/pendapatan/{tahun}/{bulan}/{wilayah}',[PendapatanController::class,'daftar'])
+            ->name('pendapatan.daftar');
+
+        Route::get(
+            '/pendapatan/{tahun}/{bulan}/{wilayah}/pdf',
+            [PendapatanController::class,'exportPdf']
+        )->name('pendapatan.pdf');
+
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | USER MANAGEMENT
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware('role:Administrator')->group(function () {
+
+        Route::resource('users', UserController::class);
+
+    });
+
+});
 
 require __DIR__.'/auth.php';

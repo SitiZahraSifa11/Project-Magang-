@@ -1,47 +1,226 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('adminlte::auth.auth-page', ['auth_type' => 'login'])
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+@section('auth_header')
+<div class="text-center mb-3">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+    <img src="{{ asset('images/maintek.png') }}"
+         width="100"
+         class="mb-2">
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+    <h2 class="font-weight-bold text-primary mb-1">
+        PAYNET
+    </h2>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+    <p class="text-muted mb-0">
+        Sistem Manajemen Pelanggan Internet
+    </p>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+</div>
+@stop
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+@section('auth_body')
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+<form action="{{ route('login') }}" method="POST">
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@csrf
+
+<div class="input-group mb-3">
+
+<input
+type="email"
+name="email"
+class="form-control"
+placeholder="Email"
+required>
+
+<div class="input-group-append">
+<span class="input-group-text">
+<i class="fas fa-envelope"></i>
+</span>
+</div>
+
+</div>
+
+<div class="input-group mb-3">
+
+<input
+type="password"
+name="password"
+id="password"
+class="form-control"
+placeholder="Password"
+required>
+
+<div class="input-group-append">
+
+<span
+class="input-group-text"
+style="cursor:pointer"
+onclick="showPassword()">
+
+<i id="eye" class="fas fa-eye"></i>
+
+</span>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-6">
+
+<div class="icheck-primary">
+
+<input
+type="checkbox"
+id="remember"
+name="remember">
+
+<label for="remember">
+Remember Me
+</label>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<button
+type="submit"
+class="btn btn-primary btn-block">
+
+<i class="fas fa-sign-in-alt"></i>
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+@stop
+
+@section('auth_footer')
+
+<div class="text-center">
+
+<small class="text-muted">
+
+© {{ date('Y') }} PayNet <br>
+
+PT Maintek Juara Intisolusi
+
+</small>
+
+</div>
+
+@stop
+
+@section('css')
+
+<style>
+
+body{
+
+background:linear-gradient(135deg,#0047AB,#008CFF);
+
+}
+
+.login-box{
+
+width:430px;
+
+}
+
+.card{
+
+border-radius:20px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.card-body{
+
+padding:35px;
+
+}
+
+.btn-primary{
+
+background:linear-gradient(90deg,#0052D4,#00A8FF);
+
+border:none;
+
+border-radius:10px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.btn-primary:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+}
+
+.form-control{
+
+border-radius:10px;
+
+height:45px;
+
+}
+
+.input-group-text{
+
+border-radius:0 10px 10px 0;
+
+}
+
+</style>
+
+@stop
+
+@section('js')
+
+<script>
+
+function showPassword(){
+
+var x=document.getElementById("password");
+
+var eye=document.getElementById("eye");
+
+if(x.type==="password"){
+
+x.type="text";
+
+eye.classList.remove("fa-eye");
+
+eye.classList.add("fa-eye-slash");
+
+}else{
+
+x.type="password";
+
+eye.classList.remove("fa-eye-slash");
+
+eye.classList.add("fa-eye");
+
+}
+
+}
+
+</script>
+
+@stop

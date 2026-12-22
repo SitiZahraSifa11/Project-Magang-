@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'logo' => '<b>Admin</b>LTE',
+    'logo' => '<b>PayNet</b>',
     'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
@@ -304,71 +304,77 @@ return [
         'text' => 'Dashboard',
         'route' => 'dashboard',
         'icon' => 'fas fa-home',
+        'can'  => 'dashboard',
     ],
 
-    // ==========================
-    // MASTER
-    // ==========================
     [
-        'header' => 'MASTER',
+        'header' => 'MASTER DATA',
+        'can' => 'master',
     ],
 
     [
         'text' => 'Wilayah',
         'route' => 'wilayah.index',
         'icon' => 'fas fa-map-marker-alt',
+        'can' => 'administrator',
     ],
 
     [
         'text' => 'Paket Internet',
         'route' => 'paket.index',
         'icon' => 'fas fa-wifi',
+        'can' => 'administrator',
     ],
 
     [
         'text' => 'Pelanggan',
         'route' => 'pelanggan.index',
         'icon' => 'fas fa-users',
+        'can' => 'pelanggan',
     ],
 
     [
-    'header' => 'TRANSAKSI',
-],
+        'header' => 'TRANSAKSI',
+        'can' => 'finance',
+    ],
 
-[
-    'text' => 'Pembayaran',
-    'route' => 'pembayaran.index',
-    'icon' => 'fas fa-money-bill-wave',
-],
+    [
+        'text' => 'Pembayaran',
+        'route' => 'pembayaran.index',
+        'icon' => 'fas fa-money-bill-wave',
+        'can' => 'finance',
+    ],
 
-[
-    'header' => 'LAPORAN',
-],
+    [
+        'header' => 'LAPORAN',
+        'can' => 'laporan',
+    ],
 
-[
-    'text' => 'Piutang',
-    'url' => '#',
-    'icon' => 'fas fa-file-alt',
-],
+    [
+        'text' => 'Piutang',
+        'route' => 'piutang.index',
+        'icon' => 'fas fa-file-invoice-dollar',
+        'can' => 'laporan',
+    ],
 
-[
-    'text' => 'Pendapatan',
-    'url' => '#',
-    'icon' => 'fas fa-chart-line',
-],    // ==========================
-    // PENGATURAN
-    // ==========================
+    [
+        'text' => 'Pendapatan',
+        'route' => 'pendapatan.index',
+        'icon' => 'fas fa-wallet',
+        'can' => 'laporan',
+    ],
+
     [
         'header' => 'PENGATURAN',
+        'can' => 'administrator',
     ],
 
     [
         'text' => 'User Manager',
-        'url' => '#',
+        'route' => 'users.index',
         'icon' => 'fas fa-user-cog',
+        'can' => 'administrator',
     ],
-
-
 
 ],
 
@@ -406,27 +412,27 @@ return [
     |
     */
 
-    'plugins' => [
-        'Datatables' => [
-            'active' => false,
-            'files' => [
-                [
-                    'type' => 'js',
-                    'asset' => false,
-                    'location' => '//cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js',
-                ],
-                [
-                    'type' => 'js',
-                    'asset' => false,
-                    'location' => '//cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js',
-                ],
-                [
-                    'type' => 'css',
-                    'asset' => false,
-                    'location' => '//cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css',
-                ],
+'plugins' => [
+    'Datatables' => [
+        'active' => true,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => false,
+                'location' => '//cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js',
+            ],
+            [
+                'type' => 'js',
+                'asset' => false,
+                'location' => '//cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => false,
+                'location' => '//cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css',
             ],
         ],
+    ],
         'Select2' => [
             'active' => false,
             'files' => [

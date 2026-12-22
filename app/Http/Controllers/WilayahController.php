@@ -58,5 +58,9 @@ class WilayahController extends Controller
         return redirect()->route('wilayah.index')
             ->with('success', 'Wilayah berhasil dihapus.');
     }
+    public function edit(Wilayah $wilayah)
+{
+    return view('wilayah.edit', compact('wilayah'));
+}
 
 }

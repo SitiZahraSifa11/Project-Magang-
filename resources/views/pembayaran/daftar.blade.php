@@ -2,14 +2,13 @@
 
 @section('title','Pembayaran')
 
+@section('plugins.Datatables', true)
+
 @section('content_header')
 
 <h3>
-
-Pembayaran
-
-{{ $wilayahData->nama_wilayah }}
-
+    Pembayaran
+    <small>{{ $wilayahData->nama_wilayah }}</small>
 </h3>
 
 @stop
@@ -17,135 +16,248 @@ Pembayaran
 @section('content')
 
 @if(session('success'))
-
 <div class="alert alert-success">
-
-{{ session('success') }}
-
+    {{ session('success') }}
 </div>
-
 @endif
 
 @if(session('error'))
-
 <div class="alert alert-danger">
-
-{{ session('error') }}
-
+    {{ session('error') }}
 </div>
-
 @endif
 
 <div class="card">
 
-<div class="card-body">
+    <div class="card-header">
 
-<table class="table table-bordered table-striped">
+        <div class="row">
 
-<thead>
+            <div class="col-md-4">
 
-<tr>
+                <input
+                    type="text"
+                    id="searchNama"
+                    class="form-control"
+                    placeholder="Cari Nama / Kode Pelanggan...">
 
-<th>No</th>
+            </div>
 
-<th>Kode</th>
+            <div class="col-md-2">
 
-<th>Nama</th>
+                <select id="filterStatus" class="form-control">
 
-<th>Paket</th>
+                    <option value="">Semua Status</option>
+                    <option value="Lunas">Lunas</option>
+                    <option value="Belum Lunas">Belum Lunas</option>
 
-<th>Harga</th>
+                </select>
 
-<th>Status</th>
+            </div>
 
-<th width="120">Aksi</th>
+            <div class="col-md-3">
 
-</tr>
+                <select id="filterPaket" class="form-control">
 
-</thead>
+                    <option value="">Semua Paket</option>
 
-<tbody>
+                    @foreach($pelanggans->pluck('paket.nama_paket')->unique() as $paket)
 
-@foreach($pelanggans as $item)
+                        <option value="{{ $paket }}">
+                            {{ $paket }}
+                        </option>
 
-@php
-$pembayaran = \App\Models\Pembayaran::where('pelanggan_id', $item->id)
-    ->where('tahun', $tahun)
-    ->where('bulan', $bulan)
-    ->first();
-@endphp
+                    @endforeach
 
-<tr>
+                </select>
 
-<td>{{ $loop->iteration }}</td>
+            </div>
 
-<td>{{ $item->kode_pelanggan }}</td>
+            <div class="col-md-3">
 
-<td>{{ $item->nama }}</td>
+                <button
+                    id="resetFilter"
+                    class="btn btn-secondary">
 
-<td>{{ $item->paket->nama_paket }}</td>
+                    Reset Filter
 
-<td>
+                </button>
 
-Rp {{ number_format($item->paket->harga,0,',','.') }}
+            </div>
 
-</td>
+        </div>
 
-<td>
+    </div>
 
-@if($pembayaran)
+    <div class="card-body">
 
-<span class="badge badge-success">
+        <table id="tblPembayaran" class="table table-bordered table-striped">
 
-Lunas
+            <thead>
 
-</span>
+            <tr>
 
-@else
+                <th>No</th>
+                <th>Kode</th>
+                <th>Nama</th>
+                <th>Paket</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th width="120">Aksi</th>
 
-<span class="badge badge-danger">
+            </tr>
 
-Belum Lunas
+            </thead>
 
-</span>
+            <tbody>
 
-@endif
+            @foreach($pelanggans as $item)
 
-</td>
+            @php
 
-<td>
+                $pembayaran = \App\Models\Pembayaran::where('pelanggan_id',$item->id)
+                    ->where('tahun',$tahun)
+                    ->where('bulan',$bulan)
+                    ->first();
 
-@if(!$pembayaran)
+            @endphp
 
-<a href="{{ route('pembayaran.bayar',$item->id) }}?tahun={{ $tahun }}&bulan={{ $bulan }}"
-class="btn btn-success btn-sm">
+            <tr>
 
-Bayar
+                <td>{{ $loop->iteration }}</td>
 
-</a>
+                <td>{{ $item->kode_pelanggan }}</td>
 
-@else
+                <td>{{ $item->nama }}</td>
 
-<button class="btn btn-secondary btn-sm" disabled>
+                <td>{{ $item->paket->nama_paket }}</td>
 
-Sudah
+                <td>
 
-</button>
+                    Rp {{ number_format($item->paket->harga,0,',','.') }}
 
-@endif
+                </td>
 
-</td>
+                <td>
 
-</tr>
+                    @if($pembayaran)
 
-@endforeach
+                        <span class="badge badge-success">
 
-</tbody>
+                            Lunas
 
-</table>
+                        </span>
+
+                    @else
+
+                        <span class="badge badge-danger">
+
+                            Belum Lunas
+
+                        </span>
+
+                    @endif
+
+                </td>
+
+                <td>
+
+                    @if(!$pembayaran)
+
+                        <a
+                            href="{{ route('pembayaran.bayar',$item->id) }}?tahun={{ $tahun }}&bulan={{ $bulan }}"
+                            class="btn btn-success btn-sm">
+
+                            Bayar
+
+                        </a>
+
+                    @else
+
+                        <button
+                            class="btn btn-secondary btn-sm"
+                            disabled>
+
+                            Sudah
+
+                        </button>
+
+                    @endif
+
+                </td>
+
+            </tr>
+
+            @endforeach
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 
-</div>
+@stop
+
+@section('js')
+
+<script>
+
+$(function(){
+
+    var table = $('#tblPembayaran').DataTable({
+
+        responsive:true,
+
+        autoWidth:false,
+
+        pageLength:25,
+
+        language:{
+
+            search:"",
+            zeroRecords:"Data tidak ditemukan",
+            info:"Menampilkan _START_ - _END_ dari _TOTAL_ data"
+
+        }
+
+    });
+
+    // Search realtime
+    $('#searchNama').keyup(function(){
+
+        table.search($(this).val()).draw();
+
+    });
+
+    // Filter Status
+    $('#filterStatus').change(function(){
+
+        table.column(5).search($(this).val()).draw();
+
+    });
+
+    // Filter Paket
+    $('#filterPaket').change(function(){
+
+        table.column(3).search($(this).val()).draw();
+
+    });
+
+    // Reset
+    $('#resetFilter').click(function(){
+
+        $('#searchNama').val('');
+        $('#filterStatus').val('');
+        $('#filterPaket').val('');
+
+        table.search('').columns().search('').draw();
+
+    });
+
+});
+
+</script>
 
 @stop

@@ -39,4 +39,5 @@ class Pelanggan extends Model
     {
         return $this->hasMany(Pembayaran::class);
     }
+    
 }

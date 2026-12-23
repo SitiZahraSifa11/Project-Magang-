@@ -3,208 +3,162 @@
 @section('title', 'Dashboard')
 
 @section('content_header')
-<div class="d-flex justify-content-between align-items-center">
+<div class="d-flex flex-wrap justify-content-between align-items-center" style="gap: 0.75rem;">
     <div>
-        <h2><b>Dashboard PayNet</b></h2>
-        <small>Selamat Datang, {{ auth()->user()->name }}</small>
+        <h1 class="h4 font-weight-bold mb-1" style="color: var(--text-primary);">Dashboard PayNet</h1>
+        <p class="text-muted mb-0" style="font-size: 0.875rem;">Selamat datang, {{ auth()->user()->name }}</p>
     </div>
 </div>
 @stop
 
 @section('content')
 
-<div class="row">
-
-    <!-- Total Pelanggan -->
-    <div class="col-lg-3 col-md-6">
-        <div class="small-box bg-primary">
-            <div class="inner">
-                <h3>{{ $totalPelanggan }}</h3>
-                <p>Total Pelanggan</p>
+<div class="row mb-3">
+    <div class="col-12 col-sm-6 col-xl-3 mb-3 mb-xl-0">
+        <div class="paynet-kpi-card">
+            <div class="paynet-kpi-icon">
+                <i class="fas fa-users" aria-hidden="true"></i>
             </div>
-            <div class="icon">
-                <i class="fas fa-users"></i>
+            <div>
+                <div class="paynet-kpi-label">Total Pelanggan</div>
+                <div class="paynet-kpi-value">{{ number_format($totalPelanggan, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
 
-    <!-- Pelanggan Aktif -->
-    <div class="col-lg-3 col-md-6">
-        <div class="small-box bg-success">
-            <div class="inner">
-                <h3>{{ $pelangganAktif }}</h3>
-                <p>Pelanggan Aktif</p>
+    <div class="col-12 col-sm-6 col-xl-3 mb-3 mb-xl-0">
+        <div class="paynet-kpi-card">
+            <div class="paynet-kpi-icon" style="background-color: var(--success-bg); color: var(--success-text);">
+                <i class="fas fa-user-check" aria-hidden="true"></i>
             </div>
-            <div class="icon">
-                <i class="fas fa-user-check"></i>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pendapatan -->
-    <div class="col-lg-3 col-md-6">
-        <div class="small-box bg-danger">
-            <div class="inner">
-                <h3>Rp {{ number_format($totalPembayaran,0,',','.') }}</h3>
-                <p>Total Pendapatan</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-wallet"></i>
+            <div>
+                <div class="paynet-kpi-label">Pelanggan Aktif</div>
+                <div class="paynet-kpi-value">{{ number_format($pelangganAktif, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
 
-    <!-- Piutang -->
-    <div class="col-lg-3 col-md-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>Rp {{ number_format($belumBayar,0,',','.') }}</h3>
-                <p>Tagihan Belum Bayar</p>
+    <div class="col-12 col-sm-6 col-xl-3 mb-3 mb-sm-0">
+        <div class="paynet-kpi-card paynet-kpi-card--accent">
+            <div class="paynet-kpi-icon">
+                <i class="fas fa-wallet" aria-hidden="true"></i>
             </div>
-            <div class="icon">
-                <i class="fas fa-file-invoice-dollar"></i>
+            <div>
+                <div class="paynet-kpi-label">Total Pendapatan</div>
+                <div class="paynet-kpi-value">Rp {{ number_format($totalPembayaran, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
 
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="paynet-kpi-card">
+            <div class="paynet-kpi-icon" style="background-color: var(--warning-bg); color: var(--warning-text);">
+                <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+            </div>
+            <div>
+                <div class="paynet-kpi-label">Tagihan Belum Bayar</div>
+                <div class="paynet-kpi-value">Rp {{ number_format($belumBayar, 0, ',', '.') }}</div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="row">
-
-    <!-- Rekapitulasi -->
-    <div class="col-md-8">
-
-        <div class="card card-outline card-primary">
-
+    <div class="col-12 col-lg-8 mb-3 mb-lg-0">
+        <div class="card h-100">
             <div class="card-header">
-                <h3 class="card-title">
-                    Rekapitulasi Pembayaran
-                </h3>
+                <h2 class="card-title h6 mb-0 font-weight-bold">
+                    Rekapitulasi Pembayaran per Wilayah
+                </h2>
             </div>
 
-            <div class="card-body table-responsive">
-
-                <table class="table table-bordered table-striped">
-
-                    <thead class="bg-warning text-center">
-
-                        <tr>
-                            <th>No</th>
-                            <th>Wilayah</th>
-                            <th>Aktif</th>
-                            <th>Nonaktif</th>
-                            <th>Total BW</th>
-                            <th>BW Aktif</th>
-                            <th>Omset</th>
-                            <th>Pemasukan</th>
-                            <th>Piutang</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        @forelse($rekapWilayah as $item)
-
-                        <tr>
-
-                            <td>{{ $loop->iteration }}</td>
-
-                            <td>{{ $item['wilayah'] }}</td>
-
-                            <td class="text-center">
-                                {{ $item['aktif'] }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item['nonaktif'] }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item['total_bw'] }} Mbps
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item['bw_aktif'] }} Mbps
-                            </td>
-
-                            <td>
-                                Rp {{ number_format($item['omset'],0,',','.') }}
-                            </td>
-
-                            <td>
-                                Rp {{ number_format($item['pemasukan'],0,',','.') }}
-                            </td>
-
-                            <td>
-                                Rp {{ number_format($item['piutang'],0,',','.') }}
-                            </td>
-
-                        </tr>
-
-                        @empty
-
-                        <tr>
-                            <td colspan="9" class="text-center">
-                                Tidak ada data.
-                            </td>
-                        </tr>
-
-                        @endforelse
-
-                    </tbody>
-
-                </table>
-
-                <table class="table table-bordered mt-3">
-
-                    <tr>
-                        <th width="45%">Total Pelanggan Aktif</th>
-                        <td>{{ $grandAktif }}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Total Pelanggan Nonaktif</th>
-                        <td>{{ $grandNonaktif }}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Total BW Keseluruhan</th>
-                        <td>{{ $grandBw }} Mbps</td>
-                    </tr>
-
-                    <tr>
-                        <th>Total BW Aktif</th>
-                        <td>{{ $grandBwAktif }} Mbps</td>
-                    </tr>
-
-                    <tr>
-                        <th>Total Omset</th>
-                        <td>Rp {{ number_format($grandOmset,0,',','.') }}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Total Pemasukan</th>
-                        <td>Rp {{ number_format($grandPemasukan,0,',','.') }}</td>
-                    </tr>
-
-                    <tr class="bg-warning">
-                        <th>Outstanding / Piutang</th>
-                        <td>
-                            <b>Rp {{ number_format($grandPiutang,0,',','.') }}</b>
-                        </td>
-                    </tr>
-
-                </table>
-
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Wilayah</th>
+                                <th class="text-center">Aktif</th>
+                                <th class="text-center">Nonaktif</th>
+                                <th class="text-center">Total BW</th>
+                                <th class="text-center">BW Aktif</th>
+                                <th class="text-right">Omset</th>
+                                <th class="text-right">Pemasukan</th>
+                                <th class="text-right">Piutang</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($rekapWilayah as $item)
+                            <tr>
+                                <td class="tabular-nums">{{ $loop->iteration }}</td>
+                                <td class="font-weight-bold">{{ $item['wilayah'] }}</td>
+                                <td class="text-center tabular-nums">{{ $item['aktif'] }}</td>
+                                <td class="text-center tabular-nums">{{ $item['nonaktif'] }}</td>
+                                <td class="text-center tabular-nums">{{ $item['total_bw'] }} Mbps</td>
+                                <td class="text-center tabular-nums">{{ $item['bw_aktif'] }} Mbps</td>
+                                <td class="text-right tabular-nums">Rp {{ number_format($item['omset'], 0, ',', '.') }}</td>
+                                <td class="text-right tabular-nums">Rp {{ number_format($item['pemasukan'], 0, ',', '.') }}</td>
+                                <td class="text-right tabular-nums">Rp {{ number_format($item['piutang'], 0, ',', '.') }}</td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="9" class="text-center py-4 text-muted">
+                                    Belum ada data rekap wilayah untuk ditampilkan. Tambahkan wilayah atau pelanggan terlebih dahulu.
+                                </td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
-
         </div>
-
     </div>
 
- 
+    <div class="col-12 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h2 class="card-title h6 mb-0 font-weight-bold">
+                    Ringkasan Keseluruhan
+                </h2>
+            </div>
 
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <tbody>
+                        <tr>
+                            <th class="font-weight-normal text-muted">Total Pelanggan Aktif</th>
+                            <td class="text-right tabular-nums font-weight-bold">{{ number_format($grandAktif, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="font-weight-normal text-muted">Total Pelanggan Nonaktif</th>
+                            <td class="text-right tabular-nums">{{ number_format($grandNonaktif, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="font-weight-normal text-muted">Total BW Keseluruhan</th>
+                            <td class="text-right tabular-nums">{{ number_format($grandBw, 0, ',', '.') }} Mbps</td>
+                        </tr>
+                        <tr>
+                            <th class="font-weight-normal text-muted">Total BW Aktif</th>
+                            <td class="text-right tabular-nums">{{ number_format($grandBwAktif, 0, ',', '.') }} Mbps</td>
+                        </tr>
+                        <tr>
+                            <th class="font-weight-normal text-muted">Total Omset</th>
+                            <td class="text-right tabular-nums">Rp {{ number_format($grandOmset, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="font-weight-normal text-muted">Total Pemasukan</th>
+                            <td class="text-right tabular-nums font-weight-bold" style="color: var(--success-text);">Rp {{ number_format($grandPemasukan, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr style="background-color: var(--warning-bg);">
+                            <th style="color: var(--warning-text);">Outstanding / Piutang</th>
+                            <td class="text-right tabular-nums font-weight-bold" style="color: var(--warning-text);">Rp {{ number_format($grandPiutang, 0, ',', '.') }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 @stop

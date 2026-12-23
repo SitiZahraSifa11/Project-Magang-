@@ -38,7 +38,7 @@ class PembayaranController extends Controller
             ->toDateString();
 
         // Data untuk dropdown
-        $tahuns = range(2024, max(2040, now()->year));
+        $tahuns = range(2010, max(2040, now()->year));
         $bulans = [
             1 => 'Januari',
             2 => 'Februari',

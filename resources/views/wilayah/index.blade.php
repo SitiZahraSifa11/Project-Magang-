@@ -80,11 +80,11 @@
 
     </div>
 
-    <div class="card-body">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table class="table table-bordered table-hover mb-0">
 
-        <table class="table table-bordered table-hover">
-
-            <thead class="table-dark">
+            <thead class="thead-light">
 
             <tr>
 
@@ -113,27 +113,31 @@
                     <td>{{ $wilayah->keterangan }}</td>
 
                     <td>
-
-                        <button class="btn btn-warning btn-sm">
-                            <i class="fas fa-edit"></i>
-                        </button>
+                        <div class="d-flex flex-wrap" style="gap: 0.35rem;">
+                        <a href="{{ route('wilayah.edit', $wilayah->id) }}"
+                           class="btn btn-warning btn-sm"
+                           aria-label="Edit wilayah {{ $wilayah->nama_wilayah }}">
+                            <i class="fas fa-edit" aria-hidden="true"></i>
+                        </a>
 
                         <form action="{{ route('wilayah.destroy',$wilayah->id) }}"
                               method="POST"
-                              style="display:inline">
+                              class="d-inline">
 
                             @csrf
                             @method('DELETE')
 
-                            <button class="btn btn-danger btn-sm"
-                                onclick="return confirm('Yakin ingin menghapus?')">
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    aria-label="Hapus wilayah {{ $wilayah->nama_wilayah }}"
+                                    onclick="return confirm('Yakin ingin menghapus?')">
 
-                                <i class="fas fa-trash"></i>
+                                <i class="fas fa-trash" aria-hidden="true"></i>
 
                             </button>
 
                         </form>
-
+                        </div>
                     </td>
 
                 </tr>
@@ -142,10 +146,8 @@
 
                 <tr>
 
-                    <td colspan="5" class="text-center">
-
-                        Belum ada data wilayah.
-
+                    <td colspan="5" class="text-center py-4 text-muted">
+                        Belum ada data wilayah. Tambahkan wilayah baru menggunakan formulir di atas.
                     </td>
 
                 </tr>
@@ -155,7 +157,7 @@
             </tbody>
 
         </table>
-
+        </div>
     </div>
 
 </div>

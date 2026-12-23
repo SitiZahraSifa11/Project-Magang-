@@ -201,51 +201,50 @@
 {{-- DAFTAR PELANGGAN --}}
 <div class="card card-outline card-primary">
 
-    <div class="card-header">
-        <h3 class="card-title">
-            <i class="fas fa-file-invoice-dollar mr-1"></i>
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center" style="gap: 0.75rem;">
+        <h3 class="card-title mb-0">
+            <i class="fas fa-file-invoice-dollar mr-1" aria-hidden="true"></i>
             Daftar Pembayaran
         </h3>
 
+        <div class="card-tools d-flex align-items-center ml-auto" style="gap: 0.5rem;">
+            <span class="badge badge-primary">
+                {{ $pelanggans->count() }} Pelanggan
+            </span>
 
-<div class="card-tools d-flex align-items-center">
-
-    <span class="badge badge-primary mr-2">
-        {{ $pelanggans->count() }} Pelanggan
-    </span>
-
-    <a href="{{ route('pembayaran.export', request()->query()) }}"
-       class="btn btn-success btn-sm">
-        <i class="fas fa-file-excel mr-1"></i>
-        Export Excel
-    </a>
-
-</div>
-
+            <a href="{{ route('pembayaran.export', request()->query()) }}"
+               class="btn btn-success btn-sm"
+               data-no-pjax>
+                <i class="fas fa-file-excel" aria-hidden="true"></i>
+                <span>Export Excel</span>
+            </a>
+        </div>
+    </div>
 
     <div class="card-body">
 
         {{-- FILTER TAMBAHAN --}}
-        <form action="{{ route('pembayaran.index') }}" method="GET">
+        <form action="{{ route('pembayaran.index') }}" method="GET" class="mb-3">
 
             <input type="hidden" name="tahun" value="{{ $tahun }}">
             <input type="hidden" name="bulan" value="{{ $bulan }}">
             <input type="hidden" name="wilayah" value="{{ request('wilayah') }}">
 
-            <div class="row">
+            <div class="row align-items-end">
 
-                <div class="col-md-3 mb-2">
-                    <label>Pencarian</label>
+                <div class="col-12 col-md-6 col-lg-3 mb-2">
+                    <label for="pembayaranSearch">Pencarian</label>
                     <input type="text"
+                        id="pembayaranSearch"
                         name="search"
                         class="form-control"
                         placeholder="Kode atau nama pelanggan..."
                         value="{{ request('search') }}">
                 </div>
 
-                <div class="col-md-2 mb-2">
-                    <label>Status Pelanggan</label>
-                    <select name="status_pelanggan" class="form-control">
+                <div class="col-6 col-md-3 col-lg-2 mb-2">
+                    <label for="pembayaranStatusPelanggan">Status Pelanggan</label>
+                    <select id="pembayaranStatusPelanggan" name="status_pelanggan" class="form-control">
                         <option value="">Semua</option>
                         <option value="aktif"
                             {{ request('status_pelanggan') == 'aktif' ? 'selected' : '' }}>
@@ -258,9 +257,9 @@
                     </select>
                 </div>
 
-                <div class="col-md-2 mb-2">
-                    <label>Status Pembayaran</label>
-                    <select name="status_pembayaran" class="form-control">
+                <div class="col-6 col-md-3 col-lg-2 mb-2">
+                    <label for="pembayaranStatusBayar">Status Pembayaran</label>
+                    <select id="pembayaranStatusBayar" name="status_pembayaran" class="form-control">
                         <option value="">Semua</option>
                         <option value="lunas"
                             {{ request('status_pembayaran') == 'lunas' ? 'selected' : '' }}>
@@ -273,9 +272,9 @@
                     </select>
                 </div>
 
-                <div class="col-md-2 mb-2">
-                    <label>Paket Internet</label>
-                    <select name="paket" class="form-control">
+                <div class="col-6 col-md-4 col-lg-2 mb-2">
+                    <label for="pembayaranPaket">Paket Internet</label>
+                    <select id="pembayaranPaket" name="paket" class="form-control">
                         <option value="">Semua Paket</option>
                         @foreach($pakets as $paket)
                             <option value="{{ $paket->id }}"
@@ -286,9 +285,9 @@
                     </select>
                 </div>
 
-                <div class="col-md-2 mb-2">
-                    <label>Sektor</label>
-                    <select name="sektor" class="form-control">
+                <div class="col-6 col-md-4 col-lg-2 mb-2">
+                    <label for="pembayaranSektor">Sektor</label>
+                    <select id="pembayaranSektor" name="sektor" class="form-control">
                         <option value="">Semua Sektor</option>
                         @foreach($sektors as $sektor)
                             <option value="{{ $sektor }}"
@@ -299,23 +298,25 @@
                     </select>
                 </div>
 
-                <div class="col-md-1 mb-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary btn-block"
-                        title="Terapkan filter">
-                        <i class="fas fa-search"></i>
+                <div class="col-12 col-md-4 col-lg-1 mb-2">
+                    <button type="submit"
+                            class="btn btn-primary btn-block"
+                            aria-label="Terapkan filter"
+                            title="Terapkan filter">
+                        <i class="fas fa-search" aria-hidden="true"></i>
                     </button>
                 </div>
 
             </div>
 
-            <div class="mb-3">
+            <div class="mt-1">
                 <a href="{{ route('pembayaran.index', [
                     'tahun' => $tahun,
                     'bulan' => $bulan,
                     'wilayah' => request('wilayah')
-                ]) }}" class="btn btn-default btn-sm">
-                    <i class="fas fa-sync-alt mr-1"></i>
-                    Reset Filter
+                ]) }}" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                    <span>Reset Filter</span>
                 </a>
             </div>
 

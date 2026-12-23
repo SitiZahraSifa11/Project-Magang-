@@ -28,11 +28,11 @@
         </h3>
     </div>
 
-    <div class="card-body">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table class="table table-bordered table-striped mb-0">
 
-        <table class="table table-bordered table-striped">
-
-            <thead class="bg-primary">
+            <thead class="thead-light">
 
                 <tr>
 
@@ -95,11 +95,12 @@
                     </td>
 
                     <td>
-
+                        <div class="d-flex flex-wrap" style="gap: 0.35rem;">
                         <a href="{{ route('users.edit',$user->id) }}"
-                           class="btn btn-warning btn-sm">
+                           class="btn btn-warning btn-sm"
+                           aria-label="Edit user {{ $user->name }}">
 
-                            <i class="fas fa-edit"></i>
+                            <i class="fas fa-edit" aria-hidden="true"></i>
 
                         </a>
 
@@ -110,15 +111,17 @@
                             @csrf
                             @method('DELETE')
 
-                            <button class="btn btn-danger btn-sm"
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    aria-label="Hapus user {{ $user->name }}"
                                     onclick="return confirm('Hapus user ini?')">
 
-                                <i class="fas fa-trash"></i>
+                                <i class="fas fa-trash" aria-hidden="true"></i>
 
                             </button>
 
                         </form>
-
+                        </div>
                     </td>
 
                 </tr>
@@ -127,8 +130,8 @@
 
                 <tr>
 
-                    <td colspan="7" class="text-center">
-                        Belum ada data user
+                    <td colspan="7" class="text-center py-4 text-muted">
+                        Belum ada data user. Klik "Tambah User" untuk membuat akun baru.
                     </td>
 
                 </tr>
@@ -138,7 +141,7 @@
             </tbody>
 
         </table>
-
+        </div>
     </div>
 
 </div>

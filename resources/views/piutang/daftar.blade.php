@@ -18,9 +18,9 @@ Piutang
 
 <div class="card">
 
-<div class="card-body">
-
-<table class="table table-bordered table-striped">
+<div class="card-body p-0">
+<div class="table-responsive">
+<table class="table table-bordered table-striped mb-0">
 
 <thead>
 
@@ -83,6 +83,7 @@ Rp {{ number_format($item->total_piutang,0,',','.') }}
 </tbody>
 
 </table>
+</div>
 
 </div>
 

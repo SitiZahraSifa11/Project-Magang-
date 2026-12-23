@@ -72,7 +72,8 @@ Rp {{ number_format($totalPendapatan,0,',','.') }}
 
 </div>
 
-<table id="tbl" class="table table-bordered table-striped">
+<div class="table-responsive">
+<table id="tbl" class="table table-bordered table-striped mb-0">
 
 <thead>
 
@@ -139,6 +140,7 @@ Rp {{ number_format($item->jumlah_bayar,0,',','.') }}
 </tbody>
 
 </table>
+</div>
 
 </div>
 

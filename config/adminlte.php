@@ -64,11 +64,11 @@ return [
     */
 
     'logo' => '<b>PayNet</b>',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
-    'logo_img_xl' => null,
-    'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+    'logo_img' => 'images/maintek-mini.png',
+    'logo_img_class' => 'brand-image',
+    'logo_img_xl' => 'images/maintek.png',
+    'logo_img_xl_class' => 'brand-image',
+    'logo_img_alt' => 'Logo PayNet',
 
     /*
     |--------------------------------------------------------------------------
@@ -110,12 +110,12 @@ return [
     */
 
     'preloader' => [
-        'enabled' => true,
+        'enabled' => false,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-            'alt' => 'AdminLTE Preloader Image',
-            'effect' => 'animation__shake',
+            'path' => 'images/maintek.png',
+            'alt' => 'Logo PayNet',
+            'effect' => '',
             'width' => 60,
             'height' => 60,
         ],
@@ -154,8 +154,8 @@ return [
 
     'layout_topnav' => null,
     'layout_boxed' => null,
-    'layout_fixed_sidebar' => null,
-    'layout_fixed_navbar' => null,
+    'layout_fixed_sidebar' => true,
+    'layout_fixed_navbar' => true,
     'layout_fixed_footer' => null,
     'layout_dark_mode' => null,
 
@@ -196,7 +196,7 @@ return [
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-dark-primary elevation-4',
+    'classes_sidebar' => 'sidebar-dark-primary elevation-4 sidebar-no-expand',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'navbar-white navbar-light',
     'classes_topnav_nav' => 'navbar-expand',
@@ -413,6 +413,21 @@ return [
     */
 
 'plugins' => [
+    'PaynetUI' => [
+        'active' => true,
+        'files' => [
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'css/paynet-ui.css',
+            ],
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'js/paynet-pjax.js',
+            ],
+        ],
+    ],
     'Datatables' => [
         'active' => true,
         'files' => [

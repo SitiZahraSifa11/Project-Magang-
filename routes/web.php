@@ -223,13 +223,21 @@ Route::middleware('role:Administrator,Finance')->group(function () {
         Route::get('/pendapatan',[PendapatanController::class,'index'])
             ->name('pendapatan.index');
 
+        Route::get('/pendapatan/export/pdf',[PendapatanController::class,'exportPdfQuery'])
+            ->name('pendapatan.export.pdf');
+
         Route::get('/pendapatan/{tahun}',[PendapatanController::class,'bulan'])
+            ->whereNumber('tahun')
             ->name('pendapatan.bulan');
 
         Route::get('/pendapatan/{tahun}/{bulan}',[PendapatanController::class,'wilayah'])
+            ->whereNumber('tahun')
+            ->whereNumber('bulan')
             ->name('pendapatan.wilayah');
 
         Route::get('/pendapatan/{tahun}/{bulan}/{wilayah}',[PendapatanController::class,'daftar'])
+            ->whereNumber('tahun')
+            ->whereNumber('bulan')
             ->name('pendapatan.daftar');
 
         Route::get(

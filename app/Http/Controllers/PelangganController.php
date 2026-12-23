@@ -26,7 +26,7 @@ class PelangganController extends Controller
 public function index(Request $request)
 {
     // Daftar tahun
-    $tahuns = range(2024, 2040);
+    $tahuns = range(2010, 2040);
 
     // Daftar bulan
     $bulans = [

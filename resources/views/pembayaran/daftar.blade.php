@@ -31,20 +31,20 @@
 
     <div class="card-header">
 
-        <div class="row">
+        <div class="row align-items-end">
 
-            <div class="col-md-4">
-
+            <div class="col-12 col-md-4 mb-2 mb-md-0">
+                <label for="searchNama" class="small text-muted mb-1">Cari Pelanggan</label>
                 <input
                     type="text"
                     id="searchNama"
                     class="form-control"
-                    placeholder="Cari Nama / Kode Pelanggan...">
+                    placeholder="Nama atau kode pelanggan...">
 
             </div>
 
-            <div class="col-md-2">
-
+            <div class="col-6 col-md-2 mb-2 mb-md-0">
+                <label for="filterStatus" class="small text-muted mb-1">Status</label>
                 <select id="filterStatus" class="form-control">
 
                     <option value="">Semua Status</option>
@@ -55,8 +55,8 @@
 
             </div>
 
-            <div class="col-md-3">
-
+            <div class="col-6 col-md-3 mb-2 mb-md-0">
+                <label for="filterPaket" class="small text-muted mb-1">Paket</label>
                 <select id="filterPaket" class="form-control">
 
                     <option value="">Semua Paket</option>
@@ -73,11 +73,12 @@
 
             </div>
 
-            <div class="col-md-3">
+            <div class="col-12 col-md-3">
 
                 <button
+                    type="button"
                     id="resetFilter"
-                    class="btn btn-secondary">
+                    class="btn btn-secondary btn-block">
 
                     Reset Filter
 
@@ -89,9 +90,9 @@
 
     </div>
 
-    <div class="card-body">
-
-        <table id="tblPembayaran" class="table table-bordered table-striped">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table id="tblPembayaran" class="table table-bordered table-striped mb-0">
 
             <thead>
 
@@ -193,7 +194,7 @@
             </tbody>
 
         </table>
-
+        </div>
     </div>
 
 </div>

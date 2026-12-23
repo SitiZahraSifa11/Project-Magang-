@@ -26,9 +26,9 @@
 
     </div>
 
-    <div class="card-body">
-
-        <table id="paketTable" class="table table-bordered table-striped">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table id="paketTable" class="table table-bordered table-striped mb-0">
 
             <thead>
 
@@ -83,37 +83,36 @@
                     </td>
 
                     <td>
-<button
-class="btn btn-warning btn-sm"
-data-toggle="modal"
-data-target="#edit{{ $paket->id }}">
-
-<i class="fas fa-edit"></i>
-
-Edit
-
-</button>
+                        <div class="d-flex flex-wrap" style="gap: 0.35rem;">
+                        <button
+                            type="button"
+                            class="btn btn-warning btn-sm"
+                            data-toggle="modal"
+                            data-target="#edit{{ $paket->id }}"
+                            aria-label="Edit paket {{ $paket->nama_paket }}">
+                            <i class="fas fa-edit" aria-hidden="true"></i>
+                            <span>Edit</span>
+                        </button>
 
                         <form
                             action="{{ route('paket.destroy',$paket->id) }}"
                             method="POST"
-                            style="display:inline">
+                            class="d-inline">
 
                             @csrf
                             @method('DELETE')
 
                             <button
+                                type="submit"
                                 onclick="return confirm('Yakin ingin menghapus data ini?')"
-                                class="btn btn-danger btn-sm">
-
-                                <i class="fas fa-trash"></i>
-
-                                Hapus
-
+                                class="btn btn-danger btn-sm"
+                                aria-label="Hapus paket {{ $paket->nama_paket }}">
+                                <i class="fas fa-trash" aria-hidden="true"></i>
+                                <span>Hapus</span>
                             </button>
 
                         </form>
-
+                        </div>
                     </td>
 
                 </tr>
@@ -251,7 +250,7 @@ Update
             </tbody>
 
         </table>
-
+        </div>
     </div>
 
 </div>

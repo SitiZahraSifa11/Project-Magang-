@@ -229,7 +229,8 @@ Simpan
 
         </div>
 
-        <table id="tbl" class="table table-bordered table-striped">
+        <div class="table-responsive">
+        <table id="tbl" class="table table-bordered table-striped mb-0">
 
 <thead>
 
@@ -305,30 +306,33 @@ Rp {{ number_format($item->paket->harga,0,',','.') }}
 
 @if(in_array(auth()->user()->role->nama_role,['Administrator','Finance']))
 <td>
-
+<div class="d-flex flex-wrap" style="gap: 0.35rem;">
 <a href="{{ route('pelanggan.edit',$item->id) }}"
-class="btn btn-warning btn-sm">
-<i class="fas fa-edit"></i>
+class="btn btn-warning btn-sm"
+aria-label="Edit pelanggan {{ $item->nama }}">
+<i class="fas fa-edit" aria-hidden="true"></i>
 </a>
 
 <form
 action="{{ route('pelanggan.destroy',$item->id) }}"
 method="POST"
-style="display:inline">
+class="d-inline">
 
 @csrf
 @method('DELETE')
 
 <button
+type="submit"
 class="btn btn-danger btn-sm"
+aria-label="Hapus pelanggan {{ $item->nama }}"
 onclick="return confirm('Hapus pelanggan?')">
 
-<i class="fas fa-trash"></i>
+<i class="fas fa-trash" aria-hidden="true"></i>
 
 </button>
 
 </form>
-
+</div>
 </td>
 @endif
 
@@ -339,6 +343,7 @@ onclick="return confirm('Hapus pelanggan?')">
 </tbody>
 
 </table>
+        </div>
 
 </div>
 

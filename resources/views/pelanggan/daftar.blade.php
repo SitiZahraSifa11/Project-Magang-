@@ -24,7 +24,7 @@
 </div>
 @endif
 
-@if(in_array(auth()->user()->role->nama_role,['Administrator','Finance']))
+@can('pelanggan.manage')
 
 <div class="card">
 
@@ -150,7 +150,7 @@ Simpan
 
 </div>
 
-@endif
+@endcan
 
 
 <div class="card">
@@ -167,12 +167,12 @@ Simpan
         <i class="fas fa-file-pdf"></i> Export PDF
     </a>
 
-    @if(in_array(auth()->user()->role->nama_role,['Administrator','Finance']))
+    @can('pelanggan.manage')
         <a href="{{ route('pelanggan.sampah') }}"
            class="btn btn-secondary">
             <i class="fas fa-trash-alt"></i> Sampah Pelanggan
         </a>
-    @endif
+    @endcan
 </div>
 
         <div class="row mb-3">
@@ -247,9 +247,9 @@ Simpan
 <th>Status</th>
 <th>Status Pembayaran</th>
 <th>Keterangan</th>
-@if(in_array(auth()->user()->role->nama_role,['Administrator','Finance']))
+@can('pelanggan.manage')
 <th>Aksi</th>
-@endif
+@endcan
 
 </tr>
 
@@ -304,7 +304,7 @@ Rp {{ number_format($item->paket->harga,0,',','.') }}
 
 <td>{{ $item->keterangan }}</td>
 
-@if(in_array(auth()->user()->role->nama_role,['Administrator','Finance']))
+@can('pelanggan.manage')
 <td>
 <div class="d-flex flex-wrap" style="gap: 0.35rem;">
 <a href="{{ route('pelanggan.edit',$item->id) }}"
@@ -334,7 +334,7 @@ onclick="return confirm('Hapus pelanggan?')">
 </form>
 </div>
 </td>
-@endif
+@endcan
 
 </tr>
 

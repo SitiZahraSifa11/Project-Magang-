@@ -11,16 +11,29 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PiutangController;
 use App\Http\Controllers\PendapatanController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 
 
 Route::get('/', function () {
-    return Auth::check()
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
+
+    return Auth::user()->hasPermission('dashboard.view')
         ? redirect()->route('dashboard')
-        : redirect()->route('login');
+        : redirect()->route('home.pending');
 });
 
 Route::middleware(['auth'])->group(function () {
+
+    Route::get('/akses-menunggu', function () {
+        if (Auth::user()->hasPermission('dashboard.view')) {
+            return redirect()->route('dashboard');
+        }
+
+        return view('auth.pending-access');
+    })->name('home.pending');
 
     /*
     |--------------------------------------------------------------------------
@@ -30,7 +43,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard')
-        ->middleware('role:Administrator,Finance,HRD,Direktur');
+        ->middleware('permission:dashboard.view');
 
     /*
     |--------------------------------------------------------------------------
@@ -48,12 +61,12 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('role:Administrator')->group(function () {
-
+    Route::middleware('permission:wilayah.manage')->group(function () {
         Route::resource('wilayah', WilayahController::class);
+    });
 
+    Route::middleware('permission:paket.manage')->group(function () {
         Route::resource('paket', PaketInternetController::class);
-
     });
 
       /*
@@ -62,7 +75,7 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('role:Administrator,Finance')->group(function () {
+    Route::middleware('permission:pelanggan.manage')->group(function () {
 
         Route::post('/pelanggan/store',[PelangganController::class,'store'])
             ->name('pelanggan.store');
@@ -86,7 +99,7 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('role:Administrator,Finance,HRD,Direktur')->group(function () {
+    Route::middleware('permission:pelanggan.view')->group(function () {
 
         Route::get('/pelanggan', [PelangganController::class,'index'])
             ->name('pelanggan.index');
@@ -153,7 +166,7 @@ Route::post('/pelanggan/{id}/restore', [PelangganController::class, 'restore'])
 */
 
 
-Route::middleware('role:Administrator,Finance')->group(function () {
+Route::middleware('permission:pembayaran.manage')->group(function () {
 
     // EXPORT PEMBAYARAN
     Route::get('/pembayaran/export', [PembayaranController::class, 'export'])
@@ -196,7 +209,7 @@ Route::middleware('role:Administrator,Finance')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('role:Administrator,Finance,Direktur')->group(function () {
+    Route::middleware('permission:piutang.view')->group(function () {
 
         Route::get('/piutang',[PiutangController::class,'index'])
             ->name('piutang.index');
@@ -218,7 +231,7 @@ Route::middleware('role:Administrator,Finance')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('role:Administrator,Finance,Direktur')->group(function () {
+    Route::middleware('permission:pendapatan.view')->group(function () {
 
         Route::get('/pendapatan',[PendapatanController::class,'index'])
             ->name('pendapatan.index');
@@ -253,10 +266,12 @@ Route::middleware('role:Administrator,Finance')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('role:Administrator')->group(function () {
-
+    Route::middleware('permission:users.manage')->group(function () {
         Route::resource('users', UserController::class);
+    });
 
+    Route::middleware('permission:roles.manage')->group(function () {
+        Route::resource('roles', RoleController::class)->except(['show', 'create']);
     });
 
 });

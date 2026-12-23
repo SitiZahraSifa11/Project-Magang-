@@ -2,99 +2,50 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\Permission;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\ServiceProvider;
+use Throwable;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        /*
-        |--------------------------------------------------------------------------
-        | Administrator
-        |--------------------------------------------------------------------------
-        */
-
-        Gate::define('administrator', function ($user) {
-            return $user->role->nama_role === 'Administrator';
+        Gate::before(function ($user) {
+            return $user->role?->nama_role === 'Administrator' ? true : null;
         });
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard
-        |--------------------------------------------------------------------------
-        */
+        try {
+            if (Schema::hasTable('permissions')) {
+                foreach (Permission::pluck('slug') as $slug) {
+                    Gate::define($slug, fn ($user) => $user->hasPermission($slug));
+                }
+            }
+        } catch (Throwable $e) {
+            // Ignore during early artisan commands before database is ready.
+        }
 
-        Gate::define('dashboard', function ($user) {
-            return in_array($user->role->nama_role, [
-                'Administrator',
-                'Finance',
-                'HRD',
-                'Direktur',
-            ]);
-        });
+        // Group gates for AdminLTE sidebar section headers
+        Gate::define('master', fn ($user) => $user->hasAnyPermission([
+            'wilayah.manage',
+            'paket.manage',
+            'pelanggan.view',
+        ]));
 
-        /*
-        |--------------------------------------------------------------------------
-        | Master
-        |--------------------------------------------------------------------------
-        */
+        Gate::define('laporan', fn ($user) => $user->hasAnyPermission([
+            'piutang.view',
+            'pendapatan.view',
+        ]));
 
-        Gate::define('master', function ($user) {
-            return $user->role->nama_role === 'Administrator';
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | Pelanggan
-        |--------------------------------------------------------------------------
-        */
-
-        Gate::define('pelanggan', function ($user) {
-            return in_array($user->role->nama_role, [
-                'Administrator',
-                'Finance',
-                'HRD',
-                'Direktur',
-            ]);
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | Finance
-        |--------------------------------------------------------------------------
-        */
-
-        Gate::define('finance', function ($user) {
-            return in_array($user->role->nama_role, [
-                'Administrator',
-                'Finance',
-            ]);
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | Laporan
-        |--------------------------------------------------------------------------
-        */
-
-        Gate::define('laporan', function ($user) {
-            return in_array($user->role->nama_role, [
-                'Administrator',
-                'Finance',
-                'Direktur',
-            ]);
-        });
+        Gate::define('pengaturan', fn ($user) => $user->hasAnyPermission([
+            'users.manage',
+            'roles.manage',
+        ]));
     }
 }

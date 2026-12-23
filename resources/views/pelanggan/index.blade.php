@@ -14,11 +14,11 @@
             </small>
         </div>
 
-        @if(in_array(auth()->user()->role->nama_role ?? '', ['Administrator', 'Finance']))
+        @can('pelanggan.manage')
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalTambahPelanggan">
                 <i class="fas fa-plus mr-1"></i> Tambah Pelanggan
             </button>
-        @endif
+        @endcan
     </div>
 @stop
 
@@ -154,12 +154,12 @@
 </a>
         @endif
 
-        @if(in_array(auth()->user()->role->nama_role ?? '', ['Administrator', 'Finance']))
+        @can('pelanggan.manage')
             <a href="{{ route('pelanggan.sampah') }}"
                class="btn btn-secondary btn-sm">
                 <i class="fas fa-trash mr-1"></i> Sampah Pelanggan
             </a>
-        @endif
+        @endcan
 
     </div>
 </div>
@@ -246,7 +246,7 @@
 </div>
 
 {{-- MODAL TAMBAH PELANGGAN --}}
-@if(in_array(auth()->user()->role->nama_role ?? '', ['Administrator', 'Finance']))
+@can('pelanggan.manage')
 <div class="modal fade" id="modalTambahPelanggan" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -367,7 +367,7 @@
         </div>
     </div>
 </div>
-@endif
+@endcan
 
 @stop
 

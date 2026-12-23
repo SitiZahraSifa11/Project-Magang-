@@ -304,7 +304,7 @@ return [
         'text' => 'Dashboard',
         'route' => 'dashboard',
         'icon' => 'fas fa-home',
-        'can'  => 'dashboard',
+        'can'  => 'dashboard.view',
     ],
 
     [
@@ -316,33 +316,33 @@ return [
         'text' => 'Wilayah',
         'route' => 'wilayah.index',
         'icon' => 'fas fa-map-marker-alt',
-        'can' => 'administrator',
+        'can' => 'wilayah.manage',
     ],
 
     [
         'text' => 'Paket Internet',
         'route' => 'paket.index',
         'icon' => 'fas fa-wifi',
-        'can' => 'administrator',
+        'can' => 'paket.manage',
     ],
 
     [
         'text' => 'Pelanggan',
         'route' => 'pelanggan.index',
         'icon' => 'fas fa-users',
-        'can' => 'pelanggan',
+        'can' => 'pelanggan.view',
     ],
 
     [
         'header' => 'TRANSAKSI',
-        'can' => 'finance',
+        'can' => 'pembayaran.manage',
     ],
 
     [
         'text' => 'Pembayaran',
         'route' => 'pembayaran.index',
         'icon' => 'fas fa-money-bill-wave',
-        'can' => 'finance',
+        'can' => 'pembayaran.manage',
     ],
 
     [
@@ -354,26 +354,33 @@ return [
         'text' => 'Piutang',
         'route' => 'piutang.index',
         'icon' => 'fas fa-file-invoice-dollar',
-        'can' => 'laporan',
+        'can' => 'piutang.view',
     ],
 
     [
         'text' => 'Pendapatan',
         'route' => 'pendapatan.index',
         'icon' => 'fas fa-wallet',
-        'can' => 'laporan',
+        'can' => 'pendapatan.view',
     ],
 
     [
         'header' => 'PENGATURAN',
-        'can' => 'administrator',
+        'can' => 'pengaturan',
     ],
 
     [
         'text' => 'User Manager',
         'route' => 'users.index',
         'icon' => 'fas fa-user-cog',
-        'can' => 'administrator',
+        'can' => 'users.manage',
+    ],
+
+    [
+        'text' => 'Role & Permission',
+        'route' => 'roles.index',
+        'icon' => 'fas fa-user-shield',
+        'can' => 'roles.manage',
     ],
 
 ],

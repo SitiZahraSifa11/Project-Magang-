@@ -108,7 +108,7 @@
                             </td>
 
                           <td class="text-center">
-    @if(in_array(auth()->user()->role->nama_role ?? '', ['Administrator', 'Finance']))
+    @can('pelanggan.manage')
         <form action="{{ route('pelanggan.restore', $pelanggan->id) }}"
               method="POST"
               onsubmit="return confirm('Yakin ingin memulihkan pelanggan {{ $pelanggan->nama }}?')">
@@ -121,7 +121,7 @@
             </button>
 
         </form>
-    @endif
+    @endcan
 </td>
                         </tr>
 

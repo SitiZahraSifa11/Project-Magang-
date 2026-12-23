@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Throwable;
 
@@ -39,13 +42,31 @@ class GoogleAuthController extends Controller
         $email = $googleUser->getEmail();
         $googleId = $googleUser->getId();
 
+        if (empty($email)) {
+            return redirect()->route('login')
+                ->with('error', 'Akun Google tidak menyertakan alamat email.');
+        }
+
         $user = User::where('google_id', $googleId)
-            ->when($email, fn ($query) => $query->orWhere('email', $email))
+            ->orWhere('email', $email)
             ->first();
 
         if (!$user) {
-            return redirect()->route('login')
-                ->with('error', "Akun Google ({$email}) belum terdaftar di sistem. Hubungi Administrator.");
+            $clientRole = Role::firstOrCreate(
+                ['nama_role' => 'Client'],
+                ['deskripsi' => 'Akun default tanpa hak akses']
+            );
+
+            $user = User::create([
+                'role_id' => $clientRole->id,
+                'name' => $googleUser->getName() ?: Str::before($email, '@'),
+                'username' => $this->generateUniqueUsername($email),
+                'email' => $email,
+                'google_id' => $googleId,
+                'email_verified_at' => now(),
+                'password' => Hash::make(Str::random(32)),
+                'status' => 'Aktif',
+            ]);
         }
 
         if ($user->status !== 'Aktif') {
@@ -60,6 +81,28 @@ class GoogleAuthController extends Controller
         Auth::login($user, true);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        if ($user->hasPermission('dashboard.view')) {
+            return redirect()->intended(route('dashboard'));
+        }
+
+        return redirect()->route('home.pending');
+    }
+
+    private function generateUniqueUsername(string $email): string
+    {
+        $base = Str::slug(Str::before($email, '@'), '_');
+        if ($base === '') {
+            $base = 'client';
+        }
+
+        $username = $base;
+        $counter = 1;
+
+        while (User::withTrashed()->where('username', $username)->exists()) {
+            $username = "{$base}_{$counter}";
+            $counter++;
+        }
+
+        return $username;
     }
 }

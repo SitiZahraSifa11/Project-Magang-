@@ -36,6 +36,12 @@ class RoleSeeder extends Seeder
                 'deskripsi' => 'Monitoring laporan',
                 'created_at' => now(),
                 'updated_at' => now(),
+            ],
+            [
+                'nama_role' => 'Client',
+                'deskripsi' => 'Akun default tanpa hak akses',
+                'created_at' => now(),
+                'updated_at' => now(),
             ]
         ]);
     }

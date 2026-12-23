@@ -26,6 +26,8 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected ?array $cachedPermissionSlugs = null;
+
     protected function casts(): array
     {
         return [
@@ -56,6 +58,32 @@ class User extends Authenticatable
     public function activityLogs()
     {
         return $this->hasMany(ActivityLog::class);
+    }
+
+    public function hasPermission(string $slug): bool
+    {
+        if ($this->role?->nama_role === 'Administrator') {
+            return true;
+        }
+
+        if ($this->cachedPermissionSlugs === null) {
+            $this->cachedPermissionSlugs = $this->role
+                ? $this->role->permissions()->pluck('slug')->all()
+                : [];
+        }
+
+        return in_array($slug, $this->cachedPermissionSlugs, true);
+    }
+
+    public function hasAnyPermission(array $slugs): bool
+    {
+        foreach ($slugs as $slug) {
+            if ($this->hasPermission($slug)) {
+                return true;
+            }
+        }
+
+        return false;
     }
     
     
